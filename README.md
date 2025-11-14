@@ -1,70 +1,116 @@
-# Getting Started with Create React App
+📘 GitHub Profile UI – React Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based UI that displays GitHub profile details along with a Contribution Heatmap generated using the official GitHub GraphQL API.
 
-## Available Scripts
+🚀 Features
 
-In the project directory, you can run:
+GitHub-style Contribution Heatmap (green grid)
 
-### `npm start`
+Integrated with GitHub GraphQL API
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Responsive Profile Layout (Sidebar + Main Content)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Tabs for Repositories, Projects, Packages
 
-### `npm test`
+Uses Plotly/ECharts for heatmap visualization
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Clean and modular React component structure
 
-### `npm run build`
+🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+React (CRA / Vite)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+GraphQL Request
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Plotly / ECharts
 
-### `npm run eject`
+CSS / Flexbox / Grid
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+GitHub GraphQL API
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+📦 Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Clone the project and install dependencies:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+git clone <your_repo_url>
+cd <project_folder>
+npm install
 
-## Learn More
+🔐 Environment Setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The project requires a GitHub Personal Access Token (PAT) only for contribution graph.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1️⃣ Create environment file
 
-### Code Splitting
+Copy the template:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+cp .env.example .env.local
 
-### Analyzing the Bundle Size
+2️⃣ Add your GitHub token
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Open .env.local and insert your token:
 
-### Making a Progressive Web App
+REACT_APP_GH_TOKEN=ghp_your_token_here
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+⚠️ GitHub classic tokens work best.
+Do NOT commit .env.local.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+▶️ Running the Project
 
-### Deployment
+Start the local development server:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+npm start
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Then open:
+
+http://localhost:3000
+
+🌱 Contribution Heatmap API
+
+This project uses GitHub’s GraphQL API:
+
+https://api.github.com/graphql
+
+
+Query used:
+
+{
+  user(login: "USERNAME") {
+    contributionsCollection {
+      contributionCalendar {
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+            color
+          }
+        }
+      }
+    }
+  }
+}
+
+
+If the API fails or token is missing, the project falls back to mock data.
+
+🤝 Contributing
+
+Fork the repo
+
+Create a new branch
+
+Make your changes
+
+Submit a PR
+
+📄 License
+
+This project is open-source and available under the MIT License.
+
+If you want, I can also create:
+
+✅ A professional project banner
+✅ Contribution guidelines
+✅ GitHub Actions CI config

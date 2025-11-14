@@ -1,0 +1,172 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #fff;
+  --muted: #6a737d;
+  --accent: #2ea44f;
+}
+
+/* sidebar adjustments to match GitHub profile layout */
+.profile-top { display:flex; gap:14px; align-items:center; margin-bottom:12px; }
+.avatar-large { width:110px; height:110px; border-radius:50%; object-fit:cover; border:2px solid rgba(0,0,0,0.04); }
+.profile-top-right { flex:1; }
+.profile-name { margin:0; font-size:20px; }
+.role { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.edit-btn { margin-top:8px; padding:6px 10px; border-radius:8px; border:1px solid #d0d7de; background:#fff; cursor:pointer; font-size:13px; }
+
+.meta.stats { display:flex; gap:12px; margin:8px 0; color:var(--muted); font-size:13px; }
+.meta.stats .stat { display:flex; flex-direction:column; align-items:flex-start; }
+.meta.stats .stat strong { font-size:14px; color:#0b1117; }
+
+/* details list */
+.details { list-style:none; padding:0; margin:8px 0 0; color:var(--muted); font-size:13px; }
+.details li { margin-bottom:8px; }
+
+/* achievements / organizations */
+.achievements, .organizations { margin-top:14px; }
+.badges { display:flex; gap:8px; margin-top:6px; }
+.badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:6px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+.org-list { display:flex; gap:8px; margin-top:8px; }
+.org-placeholder { display:inline-block; padding:6px 8px; background:var(--card); border-radius:6px; font-size:13px; color:var(--muted); }
+
+/* heatmap header */
+.heatmap-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.heatmap-title h3 { margin:0; font-size:16px; }
+.heatmap-controls select { padding:6px 8px; border-radius:8px; border:1px solid #e6e6e6; background:#fff; }
+
+/* small tweaks */
+.sidebar { width:300px; padding:20px; }
+.container { gap:24px; max-width:1100px; }
+
+body { margin:0; font-family: Inter, system-ui, Arial; background:var(--bg); color:#0b1117; }
+.container { display:flex; gap:20px; max-width:1200px; margin:24px auto; padding:16px; }
+.sidebar { width:280px; background:var(--card); padding:20px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+.avatar { width:100%; border-radius:8px; }
+.main { flex:1; }
+.main-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.top-tabs .tab { margin-left:8px; padding:8px 10px; border-radius:8px; border:none; background:transparent; cursor:pointer; }
+.top-tabs .tab.active { background:#e6ffed; color:var(--accent); }
+.content { display:grid; grid-template-columns: 1fr; gap:16px; }
+@media (min-width: 900px){
+  .content { grid-template-columns: 1fr; } /* keep single column in main */
+  .container { align-items:start; }
+}
+/* repo cards */
+.repo-card { background:var(--card); padding:12px; border-radius:8px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+.heatmap-card { background:var(--card); padding:12px; border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+
+/* Calendar heatmap GitHub-style colors and sizing */
+.react-calendar-heatmap {
+  font-family: Inter, system-ui, Arial;
+}
+.react-calendar-heatmap .react-calendar-heatmap-week {
+  display: inline-block;
+  vertical-align: top;
+}
+.react-calendar-heatmap .react-calendar-heatmap-day {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  margin: 0;
+  border-radius: 3px;
+}
+
+/* GitHub contribution green palette */
+.color-git-0 { background: #ebedf0; border: 1px solid #ebedf0; }
+.color-git-1 { background: #9be9a8; }
+.color-git-2 { background: #40c463; }
+.color-git-3 { background: #30a14e; }
+.color-git-4 { background: #216e39; }
+
+/* Ensure heatmap color classes win and look like GitHub */
+.react-calendar-heatmap .react-calendar-heatmap-day { width:12px; height:12px; border-radius:3px; display:inline-block; margin:0; }
+.react-calendar-heatmap .color-git-0 { background:#ebedf0 !important; border:1px solid #ebedf0 !important; }
+.react-calendar-heatmap .color-git-1 { background:#9be9a8 !important; }
+.react-calendar-heatmap .color-git-2 { background:#40c463 !important; }
+.react-calendar-heatmap .color-git-3 { background:#30a14e !important; }
+.react-calendar-heatmap .color-git-4 { background:#216e39 !important; }
+
+/* spacing and legend */
+.react-calendar-heatmap .react-calendar-heatmap-week { margin-right:6px; }
+.legend-swatch { width:12px; height:12px; display:inline-block; border-radius:3px; margin:0 4px; }
+
+/* weekday labels on left (slim) */
+.react-calendar-heatmap .react-calendar-heatmap-week .react-calendar-heatmap-day:nth-child(1) { /* Sun */ }
+.react-calendar-heatmap .react-calendar-heatmap-week-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+/* small responsiveness */
+@media (max-width: 700px) {
+  .react-calendar-heatmap .react-calendar-heatmap-day {
+    width: 10px;
+    height: 10px;
+  }
+  .legend-swatch { width:10px; height:10px; }
+}
+
+/* inline action buttons (followers / following / repos) */
+.action-row { display:flex; gap:8px; margin-top:8px; width:100%; box-sizing:border-box; }
+.action-btn {
+  flex:1;                       /* equal width for each button */
+  display:flex;
+  align-items:center;
+  justify-content:space-between; /* label left, count right */
+  gap:8px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid #d0d7de;
+  background:#fff;
+  cursor:pointer;
+  font-size:13px;
+  color:inherit;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  text-align:left;
+}
+
+/* action button layout variants */
+.action-row.two { display:flex; gap:8px; width:100%; box-sizing:border-box; }
+.action-row.single { margin-top:8px; width:100%; }
+
+.action-btn.full {
+  flex: none;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* ensure spacing consistency */
+.action-row.two .action-btn { flex:1; }
+.action-row.single .action-btn { flex: none; }
+
+/* hover / focus */
+.action-btn:hover,
+.action-btn:focus { box-shadow: 0 2px 6px rgba(0,0,0,0.06); outline: none; }
+
+.action-label {
+  flex:1;
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.btn-count {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-width:34px;
+  padding:4px 8px;
+  background: rgba(11,17,23,0.06);
+  border-radius:999px;
+  font-weight:600;
+  font-size:13px;
+  color: #0b1117;
+}
+
+/* compact adjustments for small widths */
+@media (max-width:520px){
+  .action-row { gap:6px; }
+  .action-btn { padding:6px 8px; font-size:12px; }
+  .btn-count { min-width:28px; padding:2px 6px; font-size:12px; }
+}

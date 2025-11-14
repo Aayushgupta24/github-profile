@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import SidebarProfile from './components/SidebarProfile';
+import ContributionHeatmap from './components/ContributionHeatmap';
+import TopTabs from './components/TopTabs';
+import RepoList from './components/RepoList';
+import './styles/app.css';
 
 function App() {
+  const username = 'shreeramk'; // or make this editable
+  const [active, setActive] = useState('Repositories');
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <SidebarProfile username={username} />
+      <main className="main">
+        <header className="main-header">
+          <h1>{username}</h1>
+          <TopTabs active={active} setActive={setActive} />
+        </header>
+
+        <section className="content">
+          <ContributionHeatmap username={username} />
+          {active === 'Repositories' && <RepoList />}
+          {active === 'Projects' && <div className="placeholder">Projects will show here (mock)</div>}
+          {active === 'Packages' && <div className="placeholder">Packages will show here (mock)</div>}
+        </section>
+      </main>
     </div>
   );
 }
